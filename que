@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Production & Photography Jacksonville FL | VisusLux Media</title>
+    <meta name="description" content="VisusLux Media delivers cinematic video production and photography for brands, businesses, and events in Jacksonville, FL and beyond. Get a free quote today.">
+    
+    <style>
+        :root {
+            --bg-deep: #0a0a0c;
+            --bg-surface: #121216;
+            --bg-card: #1a1a22;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+            --border: #27272a;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Common structural wrappers */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .text-center { text-align: center; }
+
+        /* Typography sizing matrix */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.75rem; }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Buttons and UI elements */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-deep);
+        }
+
+        .btn-primary:hover {
+            background-color: #e5e7eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-surface);
+            border-color: var(--text-muted);
+        }
+
+        /* Navigation asset bar */
+        nav {
+            background-color: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 70px;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-muted);
+        }
+
+        /* Hero presentation engine */
+        .hero {
+            padding: 8rem 0;
+            background: radial-gradient(circle at 80% 20%, #1e1b4b 0%, var(--bg-deep) 50%);
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content { max-width: 800px; }
+        .hero h1 { margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.35rem; margin-bottom: 2.5rem; max-width: 650px;}
+        .hero-btns { display: flex; gap: 1rem; }
+
+        /* Multi-column service grid layout */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2.5rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--text-muted);
+        }
+
+        .card-icon {
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Video placeholders blocks */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .video-block-placeholder {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            aspect-ratio: 16/9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-block-placeholder::before {
+            content: "🎬 Embed Wix Video Box Asset Here";
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Feature section mechanics */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 4rem;
+        }
+
+        .feature-item {
+            margin-bottom: 2.5rem;
+        }
+
+        /* Package layout structural schema */
+        .package-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .package-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4rem;
+        }
+
+        .package-meta h3 { font-size: 2rem; }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        .package-details ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .package-details ul li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .package-details ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Dynamic form and input elements */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        form {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            border-radius: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-deep);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-muted);
+        }
+
+        .info-sidebar {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            border-radius: 6px;
+        }
+
+        .info-block { margin-bottom: 2rem; }
+        .info-block h4 { margin-bottom: 0.5rem; }
+
+        /* Data tracking tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th { font-weight: 600; color: var(--text-muted); }
+
+        /* Footer execution structural layout */
+        footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem 0;
+            margin-top: 6rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Responsive styling variables fallback definitions */
+        @media (max-width: 968px) {
+            h1 { font-size: 2.75rem; }
+            h2 { font-size: 2rem; }
+            .grid-2, .package-row, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+            .nav-links { display: none; } /* Kept clean for base presentation layers */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">VISUSLUX</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>We Don't Just Capture Moments.<br>We Build the Visual Identity of Your Brand.</h1>
+                <p>Cinematic video production and photography for businesses, brands, and events — based in Jacksonville, FL.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Get a Free Quote →</a>
+                    <a href="#portfolio" class="btn btn-secondary">View Our Work</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="container section-padding">
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </div>
+                <h3>Video Production</h3>
+                <p>From 30-second brand ads to full corporate productions, we deliver broadcast-quality video that makes your business impossible to ignore.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <h3>Photography</h3>
+                <p>Whether it's a product shoot, headshots, events, or lifestyle content — we create images built for the way people consume content today.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h3>Post-Production</h3>
+                <p>Editing, color grading, sound design, and delivery. We take raw footage and transform it into content that converts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="container section-padding">
+        <div class="text-center">
+            <h2>Our Work</h2>
+            <p>Every frame is intentional. Every project is built around your story.</p>
+        </div>
+        
+        <div class="video-showcase-grid">
+            <div>
+                <div class="video-block-placeholder"></div>
+                <h4 style="margin-top: 1rem; margin-bottom: 0.25rem;">Brand Commercial — Restaurant Spec</h4>
+                <p style="font-size: 0.95rem;">45–60 second brand reel capturing atmosphere, energy, and cinematic visuals.</p>
+            </div>
+            <div>
+                <div class="video-block-placeholder"></div>
+                <h4 style="margin-top: 1rem; margin-bottom: 0.25rem;">Real Estate Listing — Luxury Walkthrough</h4>
+                <p style="font-size: 0.95rem;">Polished interior and exterior walkthrough engineered to drive real estate inquiries.</p>
+            </div>
+            <div>
+                <div class="video-block-placeholder"></div>
+                <h4 style="margin-top: 1rem; margin-bottom: 0.25rem;">Commercial Spot — Fitness Center</h4>
+                <p style="font-size: 0.95rem;">High-energy, dynamically paced video campaign optimized for social platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding">
+        <div class="grid-2">
+            <div>
+                <h2>Why Businesses Choose VisusLux</h2>
+                <p>We combine high-end cinema equipment with clear commercial focus to provide an efficient end-to-end production pipeline.</p>
+            </div>
+            <div>
+                <div class="feature-item">
+                    <h4>Cinema-Grade Equipment</h4>
+                    <p>We shoot on the Blackmagic Pocket Cinema 4K — the same standard tracking system used in professional film and broadcast commercial production.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Fast Turnaround Times</h4>
+                    <p>Most commercial digital assets are fully edited, graded, and formatted for deployment within 5–7 business days.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>In-House Execution</h4>
+                    <p>No outsourced workflows. You interface directly with the creative technicians executing the acquisition and post-production phases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container section-padding">
+        <div class="text-center">
+            <h2>Services & Pricing Architecture</h2>
+            <p>All core production is processed fully in-house — engineered directly for deployment.</p>
+        </div>
+
+        <div class="package-layout">
+            <div class="package-row">
+                <div class="package-meta">
+                    <h3>Real Estate Video</h3>
+                    <div class="price-tag">Starting at $550</div>
+                </div>
+                <div class="package-details">
+                    <p>Professional listing video designed to make properties move faster. Polished walkthrough video optimized for MLS, Zillow, Realtor.com, and social media platforms.</p>
+                    <ul>
+                        <li>Up to 2 hours on-site execution run</li>
+                        <li>Exterior and interior tracking passes</li>
+                        <li>Cinematic color grading profile pipeline</li>
+                        <li>Licensed audio track incorporation</li>
+                        <li>5 Business Day standard file delivery</li>
+                    </ul>
+                    <p style="font-size: 0.9rem;"><strong>Available Add-ons:</strong> Drone / Aerial footage (+$150) | Vertical layout conversion (+$75)</p>
+                </div>
+            </div>
+
+            <div class="package-row">
+                <div class="package-meta">
+                    <h3>Brand Commercial</h3>
+                    <div class="price-tag">Starting at $1,500</div>
+                </div>
+                <div class="package-details">
+                    <p>A 30–90 second commercial built for broadcast, social media, or digital advertising campaigns. We handle technical asset capture, studio tracking arrays, and structural script layouts.</p>
+                    <ul>
+                        <li>Up to 4 hours location production access</li>
+                        <li>BMPC4K camera tracking assets</li>
+                        <li>Controlled studio illumination configuration</li>
+                        <li>Broadcast audio collection array</li>
+                        <li>Multi-format final render delivery output packages</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="package-row">
+                <div class="package-meta">
+                    <h3>Social Media Content</h3>
+                    <div class="price-tag">Starting at $800/mo</div>
+                </div>
+                <div class="package-details">
+                    <p>Consistent, high-quality asset delivery matrix packages running monthly to secure regular platform performance pipelines for growth-oriented regional operations.</p>
+                    <ul>
+                        <li>1 recurring monthly capture session allocation</li>
+                        <li>4–6 vertical micro-content video outputs</li>
+                        <li>High-definition frame capture extracts for static use</li>
+                        <li>7 Business Day systematic standard deployment cycle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container section-padding">
+        <div class="grid-2">
+            <div>
+                <h2>The Studio Behind the Lens</h2>
+                <p>VisusLux Media/Studio was engineered to execute high-impact content architecture that stabilizes regional brand authority, maintains viewer tracking, and builds modern digital identities.</p>
+                <p>Operating natively from Jacksonville, Florida, our production array covers commercial deployment runs throughout the Southeastern regional territory.</p>
+            </div>
+            <div class="info-sidebar">
+                <h4 style="margin-bottom: 1.5rem;">Technical Production Spec</h4>
+                <ul style="list-style: none; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.75rem;">🎥 Blackmagic Pocket Cinema 4K Pipeline</li>
+                    <li style="margin-bottom: 0.75rem;">📸 High-Resolution Stills Acquisition Systems</li>
+                    <li style="margin-bottom: 0.75rem;">💡 Dedicated Field Illumination Arrays</li>
+                    <li style="margin-bottom: 0.75rem;">🎙️ Broadcast Audio Mastering Systems</li>
+                    <li style="margin-bottom: 0.75rem;">🖥️ Multi-Core Processing Production Suite</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container section-padding">
+        <div class="text-center" style="margin-bottom: 4rem;">
+            <h2>Let's Build Something Together</h2>
+            <p>File your operational parameters below to trigger an immediate asset quote computation.</p>
+        </div>
+
+        <div class="contact-layout">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="business">Business Name</label>
+                    <input type="text" id="business" name="business">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Interested In *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a production route...</option>
+                        <option value="real-estate">Real Estate Video Package</option>
+                        <option value="commercial">Brand Commercial / Ad Production</option>
+                        <option value="social">Monthly Social Content System</option>
+                        <option value="corporate">Corporate Media Infrastructure</option>
+                        <option value="event">Event Coverage Operations</option>
+                        <option value="photography">Professional Headshots & Portfolios</option>
+                        <option value="wedding">Cinematic Wedding Documents</option>
+                        <option value="consult">Technical Request Strategy Session</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="budget">Estimated Project Budget Allocation</label>
+                    <select id="budget" name="budget">
+                        <option value="under-500">Under $500</option>
+                        <option value="500-1000">$500 – $1,000</option>
+                        <option value="1000-2500">$1,000 – $2,500</option>
+                        <option value="2500-5000">$2,500 – $5,000</option>
+                        <option value="5000+">$5,000 +</option>
+                        <option value="undetermined">Not Determined</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Project Description & Timeline Parameters *</label>
+                    <textarea id="description" name="description" rows="5" required placeholder="Specify technical criteria, delivery deadlines, and asset scopes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send My Project Details</button>
+            </form>
+
+            <div class="info-sidebar">
+                <div class="info-block">
+                    <h4>Direct Communications Channel</h4>
+                    <p>contact@visusluxstudio.com</p>
+                </div>
+                <div class="info-block">
+                    <h4>Geographic Operational Node</h4>
+                    <p>Jacksonville, FL</p>
+                </div>
+                <div class="info-block">
+                    <h4>Response Parameter Loop</h4>
+                    <p>Initial system processing output executed within 24 operational hours, Mon–Sat.</p>
+                </div>
+                <div class="info-block">
+                    <h4>Operational Schedules</h4>
+                    <p style="font-size: 0.95rem; margin-bottom: 0.25rem;">Mon–Wed: 8:00 AM – 8:00 PM</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 0.25rem;">Thu–Fri: 8:00 AM – 5:00 PM</p>
+                    <p style="font-size: 0.95rem;">Sat–Sun: Closed / Scheduled Field Deployments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 1rem;">VISUSLUX</div>
+                    <p style="font-size: 0.875rem;">Cinematic media asset architecture tracking and execution systems.</p>
+                </div>
+                <div>
+                    <h4>Directory Links</h4>
+                    <ul style="list-style: none; font-size: 0.9rem; line-height: 2;">
+                        <li><a href="#services">Production Rates</a></li>
+                        <li><a href="#portfolio">Asset Vaults</a></li>
+                        <li><a href="#about">Studio Profile</a></li>
+                        <li><a href="#contact">Engagement Input</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Social Systems</h4>
+                    <p style="font-size: 0.9rem;">Instagram: @VisusLuxStudio</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                © 2026 VisusLux Media/Studio. All Rights Reserved. Operational standard registry logged in Jacksonville, FL.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
